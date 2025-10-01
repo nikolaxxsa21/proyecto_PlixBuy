@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>plixBuy</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+<header>
+  <div class="brand">
+    <div class="logo">PB</div>
+    <h2>Plixbuy</h2>
+  </div>
+  <nav>
+    <a href="login.html" class="btn">Login</a>
+    <a href="registro.html" class="btn primary">Registrarse</a>
+    <a href="catalog.html" class="btn">Catálogo</a>
+    <a href="index.html" class="btn">Inicio</a>
+    
+  </nav>
+</header>
+
+    <section class="hero">
+      <div class="hero-left">
+        <div class="banner">
+          <h2>Ofertas destacadas</h2>
+          <p>Descubre descuentos increíbles en productos seleccionados.</p>
+        <div class="badges">
+            <a href="catalog.html?categoria=tecnologia" class="badge">Tecnología</a>
+            <a href="catalog.html?categoria=hogar" class="badge">Hogar</a>
+            <a href="catalog.html?categoria=ropa" class="badge">Moda</a>
+        </div>
+        </div>
+<div class="grid">
+  <div class="card product" 
+       data-id="1" 
+       data-name="Jeans holgados" 
+       data-price="20.00" 
+       data-desc="Jeans de algodón holgados para hombre con bolsillos inclinados, estilo holgado y largo.">
+    <img src="Imagenes/OIP.jpg" alt="Producto 1">
+    <h4>Jeans holgados</h4>
+    <span class="price">$20.00</span>
+  </div>
+
+  <div class="card product" 
+       data-id="2" 
+       data-name="Sudadera con capucha Y2K para hombre" 
+       data-price="35.00" 
+       data-desc="Ropa con estampados gráficos, estilo hip hop, gótica, manga larga.">
+    <img src="Imagenes/OIP (1).jpg" alt="Producto 2">
+    <h4>Sudadera con capucha Y2K para hombre</h4>
+    <span class="price">$35.00</span>
+  </div>
+
+  <div class="card product" 
+       data-id="3" 
+       data-name="Cadena cubana" 
+       data-price="12.00" 
+       data-desc="Punta helada de 20 mm para hombre, 3 filas, oro de 18 quilates.">
+    <img src="Imagenes/cadena.jpg" alt="Producto 3">
+    <h4>Cadena cubana</h4>
+    <span class="price">$12.00</span>
+  </div>
+</div>
+
+      </div>
+      <div class="hero-right card">
+        <h3>Promociones</h3>
+        <p>Envíos gratis a partir de $50.00</p>
+        <p>2x1 en productos seleccionados</p>
+      </div>
+    </section>
+
+    <footer>
+      <p>© 2025 Tienda PlixBuy - Todos los derechos reservados.</p>
+    </footer>
+  </div>
+
+  <!-- Carrito flotante -->
+  <div class="cart-floating" id="btnCart">
+    <span>🛒</span>
+    <span class="badge-count" id="cartCount">0</span>
+  </div>
+
+  <!-- Modal de producto -->
+  <div id="productModal" class="modal hidden">
+    <div class="modal-content">
+      <span id="closeModal" class="close">&times;</span>
+      <div class="carousel">
+
+        <img id="carouselImg" src="" alt="Producto">
+      </div>
+      <h3 id="modalName"></h3>
+      <p id="modalDesc"></p>
+      <p class="price">$<span id="modalPrice"></span></p>
+      <button id="btnAddCart" class="btn primary">Agregar al carrito</button>
+    </div>
+  </div>
+
+  <div id="notification" class="notification hidden"></div>
+  
+  <script src="script.js"></script>
+</body>
+</html>

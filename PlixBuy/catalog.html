@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo - PlixBuy</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <div class="logo">PB</div>
+        <h2>PlixBuy</h2>
+      </div>
+      <div class="search">
+        <input type="text" placeholder="Buscar productos...">
+      </div>
+      <nav>
+        <a href="login.html" class="btn">Login</a>
+        <a href="registro.html" class="btn primary">Registrarse</a>
+        <a href="catalog.html" class="btn">Catálogo</a>
+        <a href="index.html" class="btn">Inicio</a>
+      </nav>
+    </header>
+
+    <main class="catalogo-container">
+      <aside class="sidebar">
+        <h3>Categorías</h3>
+        <ul>
+          <li><button class="filter-btn" data-category="todos">Todos</button></li>
+          <li><button class="filter-btn" data-category="ropa">Ropa</button></li>
+          <li><button class="filter-btn" data-category="tecnologia">Tecnología</button></li>
+          <li><button class="filter-btn" data-category="hogar">Hogar</button></li>
+        </ul>
+      </aside>
+
+      <section class="catalogo-main">
+        <div class="sort">
+          <label for="sortSelect">Ordenar por:</label>
+          <select id="sortSelect">
+            <option value="relevancia">Relevancia</option>
+            <option value="precio-asc">Precio: Menor a Mayor</option>
+            <option value="precio-desc">Precio: Mayor a Menor</option>
+          </select>
+        </div>
+
+        
+        <div class="grid" id="catalogoGrid"></div>
+      </section>
+    </main>
+
+    <footer>
+      <p>© 2025 PlixBuy - Todos los derechos reservados.</p>
+    </footer>
+  </div>
+
+  <div class="cart-floating" id="btnCart">
+    <span>🛒</span>
+    <span class="badge-count" id="cartCount">0</span>
+  </div>
+
+  <div id="productModal" class="modal hidden">
+    <div class="modal-content">
+      <span id="closeModal" class="close">&times;</span>
+      <div class="carousel">
+        <img id="carouselImg" src="" alt="Producto">
+      </div>
+      <h3 id="modalName"></h3>
+      <p id="modalDesc"></p>
+      <p class="price">$<span id="modalPrice"></span></p>
+      <button id="btnAddCart" class="btn primary">Agregar al carrito</button>
+    </div>
+  </div>
+
+
+  <div id="notification" class="notification hidden"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

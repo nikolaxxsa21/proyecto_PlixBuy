@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carrito - PlixBuy</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+<header>
+  <div class="brand">
+    <div class="logo">PB</div>
+    <h2>PlixBuy</h2>
+  </div>
+  <nav>
+    <a href="login.html" class="btn">Login</a>
+    <a href="registro.html" class="btn primary">Registrarse</a>
+    <a href="catalog.html" class="btn">Catálogo</a>
+    <a href="index.html" class="btn">Inicio</a>
+  </nav>
+</header>
+
+    <h2>Carrito de Compras</h2>
+    <div id="cartItems" class="grid"></div>
+    <div class="card" style="margin-top:20px">
+      <h3>Total: $<span id="cartTotal">0.00</span></h3>
+      <button id="btnCheckout" class="btn primary">Finalizar Compra</button>
+    </div>
+
+    <!-- Formulario de Envío -->
+    <div id="checkoutForm" class="card hidden" style="margin-top:20px">
+      <h3>Datos de Envío</h3>
+      <form id="formEnvio">
+        <input type="text" name="nombre" placeholder="Nombre completo" required>
+        <input type="text" name="direccion" placeholder="Dirección" required>
+        <input type="text" name="ciudad" placeholder="Ciudad" required>
+        <input type="tel" name="telefono" placeholder="Teléfono" required>
+        <input type="email" name="email" placeholder="Correo electrónico" required>
+        <textarea name="notas" placeholder="Notas adicionales (opcional)" rows="3"></textarea>
+        <button type="submit" class="btn primary">Confirmar Pedido</button>
+      </form>
+    </div>
+
+    <footer>
+      <p>© 2025 Tienda PlixBuy</p>
+    </footer>
+  </div>
+
+  <div id="notification" class="notification hidden"></div>
+
+  <script>
+    function getCart() {
+      return JSON.parse(localStorage.getItem("cart")) || [];
+    }
+    function saveCart(cart) {
+      localStorage.setItem("cart", JSON.stringify(cart));
+    }
+
+    function showNotification(msg, type = "info") {
+      const notif = document.getElementById("notification");
+      if (!notif) return;
+
+      notif.textContent = msg;
+      notif.classList.remove("hidden");
+
+      if (type === "success") {
+        notif.style.background = "linear-gradient(90deg,#ff8c42,#ff6b00)";
+        notif.style.color = "#fff";
+      } else if (type === "error") {
+        notif.style.background = "linear-gradient(90deg,#ff3b30,var(--accent))";
+        notif.style.color = "#fff";
+      } else {
+        notif.style.background = "linear-gradient(90deg,#007aff,#0a84ff)";
+        notif.style.color = "#fff";
+      }
+
+      if (notif._hideTimeout) clearTimeout(notif._hideTimeout);
+      notif._hideTimeout = setTimeout(() => notif.classList.add("hidden"), 2500);
+    }
+
+    function renderCart() {
+      const cart = getCart();
+      const container = document.getElementById("cartItems");
+      const totalEl = document.getElementById("cartTotal");
+      container.innerHTML = "";
+      let total = 0;
+
+      if(cart.length === 0){
+        container.innerHTML = "<p>Tu carrito está vacío 🛒</p>";
+        totalEl.textContent = "0.00";
+        return;
+      }
+
+      cart.forEach((item, index) => {
+        total += item.price;
+        const productEl = document.createElement("div");
+        productEl.classList.add("card","product");
+        productEl.innerHTML = `
+          <img src="${item.imgs ? item.imgs[0] : 'https://via.placeholder.com/200'}" alt="${item.name}">
+          <h4>${item.name}</h4>
+          <span class="price">$${item.price.toFixed(2)}</span>
+          <button class="btn danger" data-index="${index}">Eliminar</button>
+        `;
+        container.appendChild(productEl);
+      });
+
+      totalEl.textContent = total.toFixed(2);
+
+      document.querySelectorAll(".btn.danger").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const idx = btn.dataset.index;
+          const cart = getCart();
+          cart.splice(idx, 1);
+          saveCart(cart);
+          renderCart();
+        });
+      });
+    }
+    renderCart();
+
+    const btnCheckout = document.getElementById("btnCheckout");
+    const checkoutForm = document.getElementById("checkoutForm");
+    const formEnvio = document.getElementById("formEnvio");
+
+    if(btnCheckout){
+      btnCheckout.addEventListener("click", () => {
+        checkoutForm.classList.remove("hidden");
+        checkoutForm.scrollIntoView({ behavior: "smooth" });
+      });
+    }
+
+
+    if(formEnvio){
+      formEnvio.addEventListener("submit", (e) => {
+        e.preventDefault();
+        showNotification(" Pedido confirmado. ¡Gracias por tu compra!", "success");
+        localStorage.removeItem("cart"); 
+        renderCart();
+        formEnvio.reset();
+        checkoutForm.classList.add("hidden");
+      });
+    }
+  </script>
+</body>
+</html>

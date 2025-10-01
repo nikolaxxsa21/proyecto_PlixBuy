@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administrador - PlixBuy</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <div class="logo">PB</div>
+        <h2>Panel Admin</h2>
+      </div>
+      <nav>
+        <a href="index.html" class="btn">Inicio</a>
+        <a href="catalog.html" class="btn">Catálogo</a>
+      </nav>
+    </header>
+
+    <h2>Gestión de Productos</h2>
+    <form id="productForm">
+      <input type="text" id="prodName" placeholder="Nombre del producto" required>
+      <input type="number" id="prodPrice" placeholder="Precio" required>
+      <input type="text" id="prodImg" placeholder="URL de la imagen">
+      <textarea id="prodDesc" placeholder="Descripción"></textarea>
+      <select id="prodCat" required>
+        <option value="ropa">Ropa</option>
+        <option value="tecnologia">Tecnología</option>
+        <option value="hogar">Hogar</option>
+      </select>
+      <button class="btn primary" type="submit">Agregar producto</button>
+    </form>
+
+    <h3>Productos actuales</h3>
+    <div id="adminProducts" class="grid"></div>
+
+    <footer>
+      <p>© 2025 PlixBuy - Panel Admin</p>
+    </footer>
+  </div>
+
+  <div id="notification" class="notification hidden"></div>
+  <script src="script.js"></script>
+  <script src="script.admin.js"></script>
+</body>
+</html>
